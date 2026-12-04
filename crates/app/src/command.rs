@@ -1,11 +1,11 @@
 //! Commands that external tools (Raycast, Alfred, Shortcuts, Keyboard
-//! Maestro, scripts…) can send via the `gibberishfix://` URL scheme or the CLI.
+//! Maestro, scripts…) can send via the `fixgibberish://` URL scheme or the CLI.
 //!
 //! Security: commands carry no payload. A URL can only trigger one of these
 //! fixed actions on text the user already typed/selected; it can never inject
 //! arbitrary text.
 
-pub const URL_SCHEME: &str = "gibberishfix";
+pub const URL_SCHEME: &str = "fixgibberish";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Command {
@@ -39,7 +39,7 @@ impl Command {
         Self::ALL.iter().find(|(n, _)| *n == name).map(|(_, c)| *c)
     }
 
-    /// Parse `gibberishfix://<command>` (query strings and fragments are
+    /// Parse `fixgibberish://<command>` (query strings and fragments are
     /// ignored; anything unknown is rejected).
     pub fn from_url(url: &str) -> Option<Self> {
         if url.len() > 256 {
@@ -65,10 +65,10 @@ mod tests {
 
     #[test]
     fn parses_urls() {
-        assert_eq!(Command::from_url("gibberishfix://fix"), Some(Command::Fix));
-        assert_eq!(Command::from_url("GibberishFix://fix/"), Some(Command::Fix));
-        assert_eq!(Command::from_url("gibberishfix://auto-detect/toggle?x=1"), Some(Command::AutoDetectToggle));
-        assert_eq!(Command::from_url("gibberishfix://rm -rf"), None);
+        assert_eq!(Command::from_url("fixgibberish://fix"), Some(Command::Fix));
+        assert_eq!(Command::from_url("FixGibberish://fix/"), Some(Command::Fix));
+        assert_eq!(Command::from_url("fixgibberish://auto-detect/toggle?x=1"), Some(Command::AutoDetectToggle));
+        assert_eq!(Command::from_url("fixgibberish://rm -rf"), None);
         assert_eq!(Command::from_url("https://fix"), None);
         assert_eq!(Command::from_url("fix"), None);
         for (_, c) in Command::ALL {

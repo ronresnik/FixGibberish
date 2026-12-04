@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use gibberishfix_core::{dominant_layout, Detector, Layout, Pair, Run, Verdict};
+use fixgibberish_core::{dominant_layout, Detector, Layout, Pair, Run, Verdict};
 use global_hotkey::hotkey::HotKey;
 use global_hotkey::{GlobalHotKeyEvent, GlobalHotKeyManager, HotKeyState};
 use tao::event::{Event, StartCause};
@@ -356,7 +356,7 @@ impl App {
             platform::request_permissions();
             self.info(
                 "Permission needed",
-                "Allow GibberishFix in System Settings → Privacy & Security → Accessibility",
+                "Allow FixGibberish in System Settings → Privacy & Security → Accessibility",
             );
             return;
         }

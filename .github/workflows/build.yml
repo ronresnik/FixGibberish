@@ -39,8 +39,8 @@ jobs:
       - run: UNIVERSAL=1 scripts/bundle-macos.sh
       - uses: actions/upload-artifact@v7
         with:
-          name: GibberishFix-macos
-          path: dist/GibberishFix-macOS.dmg
+          name: FixGibberish-macos
+          path: dist/FixGibberish-macOS.dmg
           if-no-files-found: error
 
   windows:
@@ -53,8 +53,8 @@ jobs:
         run: scripts/bundle-windows.ps1
       - uses: actions/upload-artifact@v7
         with:
-          name: GibberishFix-windows
-          path: dist/windows/GibberishFix-Windows-Setup.exe
+          name: FixGibberish-windows
+          path: dist/windows/FixGibberish-Windows-Setup.exe
           if-no-files-found: error
 
   release:
@@ -70,7 +70,7 @@ jobs:
           merge-multiple: true
       - name: Checksums
         working-directory: assets
-        run: sha256sum GibberishFix-macOS.dmg GibberishFix-Windows-Setup.exe > SHA256SUMS.txt
+        run: sha256sum FixGibberish-macOS.dmg FixGibberish-Windows-Setup.exe > SHA256SUMS.txt
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -78,5 +78,5 @@ jobs:
         run: |
           gh release create "$TAG" assets/* \
             --repo "$GITHUB_REPOSITORY" \
-            --title "GibberishFix $TAG" \
+            --title "FixGibberish $TAG" \
             --notes "Download the installer for your platform below. On macOS, see the README for the one-time Open Anyway step; on Windows, SmartScreen may ask you to click More info → Run anyway. SHA256SUMS.txt lists checksums for every file."

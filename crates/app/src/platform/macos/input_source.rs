@@ -5,7 +5,7 @@ use core_foundation::base::{CFType, TCFType};
 use core_foundation::boolean::CFBoolean;
 use core_foundation::dictionary::CFDictionary;
 use core_foundation::string::{CFString, CFStringRef};
-use gibberishfix_core::Layout;
+use fixgibberish_core::Layout;
 
 use super::ffi::*;
 

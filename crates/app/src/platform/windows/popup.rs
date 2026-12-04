@@ -26,7 +26,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 use super::util::wide;
 use crate::shared::{PopupAction, Rect, Shared};
 
-const CLASS: &str = "GibberishFixPopup";
+const CLASS: &str = "FixGibberishPopup";
 // Sizes in 96-dpi units, scaled per monitor.
 const CLOSE_ZONE: f64 = 30.0;
 const PAD: f64 = 14.0;

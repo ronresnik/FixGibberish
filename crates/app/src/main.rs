@@ -1,4 +1,4 @@
-//! GibberishFix — a tiny menu-bar / tray app that notices when you typed in the
+//! FixGibberish — a tiny menu-bar / tray app that notices when you typed in the
 //! wrong keyboard layout (Hebrew <-> English) and fixes it.
 
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]

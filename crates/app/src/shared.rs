@@ -3,7 +3,7 @@
 use std::sync::{Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
-use gibberishfix_core::{Change, KeyInput, TypingBuffer};
+use fixgibberish_core::{Change, KeyInput, TypingBuffer};
 
 /// A rectangle in global screen coordinates (points, origin top-left of the
 /// primary display — the coordinate space of input events).

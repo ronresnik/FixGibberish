@@ -1,6 +1,6 @@
 # Third-party licenses
 
-GibberishFix includes the open-source components listed below, each used under its own license. Every distinct license text appears once, followed by the components it applies to. Source code for each component is available at the linked repository (this also satisfies MPL-2.0 §3.2 for unmodified files).
+FixGibberish includes the open-source components listed below, each used under its own license. Every distinct license text appears once, followed by the components it applies to. Source code for each component is available at the linked repository (this also satisfies MPL-2.0 §3.2 for unmodified files).
 
 ## License text 1
 

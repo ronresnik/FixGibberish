@@ -10,7 +10,7 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 # Windows code must compile too:
 rustup target add x86_64-pc-windows-msvc
-cargo clippy -p gibberishfix --target x86_64-pc-windows-msvc -- -D warnings
+cargo clippy -p fixgibberish --target x86_64-pc-windows-msvc -- -D warnings
 ```
 
 - Keep the core crate (`crates/core`) free of dependencies and I/O.
@@ -19,14 +19,14 @@ cargo clippy -p gibberishfix --target x86_64-pc-windows-msvc -- -D warnings
 
 ## Contributor license grant
 
-GibberishFix is offered both under the PolyForm Noncommercial License and
+FixGibberish is offered both under the PolyForm Noncommercial License and
 under paid commercial licenses (see [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)).
 For that to stay possible, every contribution has to be licensable in both
 ways. **By submitting a contribution (code, documentation, artwork or other
 material) you agree that:**
 
 1. You keep the copyright in your contribution, and you grant Ron Resnik and
-   anyone he licenses GibberishFix to a perpetual, worldwide, non-exclusive,
+   anyone he licenses FixGibberish to a perpetual, worldwide, non-exclusive,
    royalty-free, irrevocable license to use, reproduce, modify, distribute,
    sublicense and relicense your contribution under any terms, including the
    PolyForm Noncommercial License and commercial licenses.

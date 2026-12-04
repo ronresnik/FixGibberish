@@ -3,10 +3,10 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleDevelopmentRegion</key>     <string>en</string>
-    <key>CFBundleDisplayName</key>           <string>GibberishFix</string>
-    <key>CFBundleName</key>                  <string>GibberishFix</string>
-    <key>CFBundleExecutable</key>            <string>gibberishfix</string>
-    <key>CFBundleIdentifier</key>            <string>io.github.ronresnik.GibberishFix</string>
+    <key>CFBundleDisplayName</key>           <string>FixGibberish</string>
+    <key>CFBundleName</key>                  <string>FixGibberish</string>
+    <key>CFBundleExecutable</key>            <string>fixgibberish</string>
+    <key>CFBundleIdentifier</key>            <string>io.github.ronresnik.FixGibberish</string>
     <key>CFBundleIconFile</key>              <string>AppIcon</string>
     <key>CFBundleInfoDictionaryVersion</key> <string>6.0</string>
     <key>CFBundlePackageType</key>           <string>APPL</string>
@@ -21,9 +21,9 @@
     <key>CFBundleURLTypes</key>
     <array>
         <dict>
-            <key>CFBundleURLName</key>       <string>io.github.ronresnik.GibberishFix</string>
+            <key>CFBundleURLName</key>       <string>io.github.ronresnik.FixGibberish</string>
             <key>CFBundleURLSchemes</key>
-            <array><string>gibberishfix</string></array>
+            <array><string>fixgibberish</string></array>
         </dict>
     </array>
 </dict>

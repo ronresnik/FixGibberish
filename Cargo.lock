@@ -338,6 +338,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "fixgibberish"
+version = "0.1.0"
+dependencies = [
+ "core-foundation",
+ "core-graphics",
+ "dirs",
+ "fixgibberish-core",
+ "foreign-types",
+ "global-hotkey",
+ "libc",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "objc2-service-management",
+ "png",
+ "serde",
+ "serde_json",
+ "tao",
+ "tray-icon",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "fixgibberish-core"
+version = "0.1.0"
+
+[[package]]
 name = "flate2"
 version = "1.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -540,33 +567,6 @@ dependencies = [
  "rustix",
  "windows-link 0.2.1",
 ]
-
-[[package]]
-name = "gibberishfix"
-version = "0.1.0"
-dependencies = [
- "core-foundation",
- "core-graphics",
- "dirs",
- "foreign-types",
- "gibberishfix-core",
- "global-hotkey",
- "libc",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "objc2-service-management",
- "png",
- "serde",
- "serde_json",
- "tao",
- "tray-icon",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "gibberishfix-core"
-version = "0.1.0"
 
 [[package]]
 name = "gio"

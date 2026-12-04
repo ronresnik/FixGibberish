@@ -66,7 +66,7 @@ pub fn login_item_enabled() -> bool {
 
 pub fn set_login_item(enable: bool) -> Result<(), String> {
     if !is_app_bundle() {
-        return Err("Only available when running GibberishFix.app".into());
+        return Err("Only available when running FixGibberish.app".into());
     }
     let service = unsafe { SMAppService::mainAppService() };
     let result = unsafe {
@@ -109,11 +109,11 @@ pub fn send_to_running_app(cmd: Command) -> Result<(), String> {
     if status.success() {
         Ok(())
     } else {
-        Err("GibberishFix.app is not installed (the gibberishfix:// URL is not registered)".into())
+        Err("FixGibberish.app is not installed (the fixgibberish:// URL is not registered)".into())
     }
 }
 
-/// On macOS commands arrive as `gibberishfix://` URLs through the event loop.
+/// On macOS commands arrive as `fixgibberish://` URLs through the event loop.
 pub fn start_command_listener(_on_command: Box<dyn Fn(Command) + Send + Sync>) {}
 
 pub fn attach_console() {}

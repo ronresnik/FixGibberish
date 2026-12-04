@@ -4,10 +4,10 @@ use std::fs;
 use std::io::Write;
 use std::path::PathBuf;
 
-use gibberishfix_core::{Pair, Profiles};
+use fixgibberish_core::{Pair, Profiles};
 use serde::{Deserialize, Serialize};
 
-pub const APP_NAME: &str = "GibberishFix";
+pub const APP_NAME: &str = "FixGibberish";
 const FILE_NAME: &str = "config.json";
 /// Refuse to parse anything larger than this (the real file is ~200 bytes).
 const MAX_CONFIG_BYTES: u64 = 64 * 1024;

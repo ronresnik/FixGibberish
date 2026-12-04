@@ -12,4 +12,4 @@ mod windows;
 pub use self::windows::*;
 
 #[cfg(not(any(target_os = "macos", windows)))]
-compile_error!("GibberishFix supports macOS and Windows");
+compile_error!("FixGibberish supports macOS and Windows");

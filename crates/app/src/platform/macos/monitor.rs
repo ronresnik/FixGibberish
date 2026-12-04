@@ -20,8 +20,8 @@ use core_graphics::event::{
     CGEvent, CGEventFlags, CGEventTap, CGEventTapLocation, CGEventTapOptions, CGEventTapPlacement, CGEventType,
     CallbackResult, EventField,
 };
+use fixgibberish_core::{Change, KeyInput};
 use foreign_types::ForeignType;
-use gibberishfix_core::{Change, KeyInput};
 
 use super::ffi;
 use crate::shared::{MonitorEvent, Shared};
@@ -79,7 +79,7 @@ pub fn start_keyboard_monitor(shared: Arc<Shared>, notify: Notify) {
         thread::sleep(Duration::from_secs(1));
     });
     if let Err(e) = spawned {
-        eprintln!("GibberishFix: cannot start keyboard monitor: {e}");
+        eprintln!("FixGibberish: cannot start keyboard monitor: {e}");
     }
 }
 

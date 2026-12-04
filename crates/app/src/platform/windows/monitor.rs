@@ -13,7 +13,7 @@ use std::ptr;
 use std::sync::{Arc, OnceLock};
 use std::thread;
 
-use gibberishfix_core::{Change, KeyInput};
+use fixgibberish_core::{Change, KeyInput};
 use windows_sys::Win32::Foundation::{LPARAM, LRESULT, WPARAM};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     GetAsyncKeyState, GetKeyState, GetKeyboardLayout, ToUnicodeEx, VIRTUAL_KEY, VK_APPS, VK_BACK, VK_CAPITAL,
@@ -62,7 +62,7 @@ pub fn start_keyboard_monitor(shared: Arc<Shared>, notify: Notify) {
         notify(MonitorEvent::Status { active: false });
     });
     if let Err(e) = spawned {
-        eprintln!("GibberishFix: cannot start keyboard monitor: {e}");
+        eprintln!("FixGibberish: cannot start keyboard monitor: {e}");
     }
 }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write THIRD_PARTY_LICENSES.md: the license texts of every crate compiled
-into the GibberishFix binaries (macOS and Windows), as their MIT / Apache /
+into the FixGibberish binaries (macOS and Windows), as their MIT / Apache /
 BSD / Zlib terms require when distributing binaries.
 
     python3 -I scripts/third-party-licenses.py
@@ -23,7 +23,7 @@ def runtime_packages():
             ["cargo", "metadata", "--format-version", "1", "--locked", "--filter-platform", target], cwd=ROOT))
         pkgs.update({p["id"]: p for p in meta["packages"]})
         nodes = {n["id"]: n for n in meta["resolve"]["nodes"]}
-        stack = [m for m in meta["workspace_members"] if pkgs[m]["name"] == "gibberishfix"]
+        stack = [m for m in meta["workspace_members"] if pkgs[m]["name"] == "fixgibberish"]
         while stack:
             cur = stack.pop()
             if cur in ids:
@@ -61,7 +61,7 @@ def main():
         groups.setdefault(text, []).append(f"{label} — used under {spdx}")
 
     out = ["# Third-party licenses", "",
-           "GibberishFix includes the open-source components listed below, each used "
+           "FixGibberish includes the open-source components listed below, each used "
            "under its own license. Every distinct license text appears once, followed by "
            "the components it applies to. Source code for each component is available at "
            "the linked repository (this also satisfies MPL-2.0 §3.2 for unmodified files).", ""]

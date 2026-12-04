@@ -1,7 +1,7 @@
 //! Permissions (none needed on Windows), autostart, single instance, the
 //! local command channel and caret lookup.
 //!
-//! Commands from `gibberishfix send …` / `gibberishfix://…` travel over
+//! Commands from `fixgibberish send …` / `fixgibberish://…` travel over
 //! `WM_COPYDATA` to a message-only window: local to the desktop session, no
 //! sockets, and Windows' UIPI blocks lower-integrity senders.
 
@@ -28,7 +28,7 @@ use crate::command::{Command, URL_SCHEME};
 use crate::config::APP_NAME;
 use crate::shared::Rect;
 
-const IPC_CLASS: &str = "GibberishFixCommandWindow";
+const IPC_CLASS: &str = "FixGibberishCommandWindow";
 /// `COPYDATASTRUCT::dwData` tag for our messages.
 const IPC_MAGIC: usize = 0x4C46_4344; // "LFCD"
 const IPC_MAX_LEN: usize = 64;
@@ -129,7 +129,7 @@ pub fn set_login_item(enable: bool) -> Result<(), String> {
     }
 }
 
-/// Register `gibberishfix://` for the current user so Raycast-style launchers,
+/// Register `fixgibberish://` for the current user so Raycast-style launchers,
 /// PowerToys Run, AutoHotkey, Stream Deck or a browser link can trigger us.
 fn register_url_scheme() {
     let Some(exe) = exe_path() else { return };

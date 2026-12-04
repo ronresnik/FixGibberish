@@ -32,7 +32,7 @@ define_class!(
     /// Transparent view on top of the bubble that receives all clicks.
     #[unsafe(super(NSView))]
     #[thread_kind = MainThreadOnly]
-    #[name = "GibberishFixPopupHitView"]
+    #[name = "FixGibberishPopupHitView"]
     struct HitView;
 
     impl HitView {

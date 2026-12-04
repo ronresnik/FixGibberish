@@ -1,18 +1,18 @@
 [package]
-name = "gibberishfix"
+name = "fixgibberish"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 description = "Menu-bar app that fixes text typed in the wrong keyboard layout (Hebrew, English, Russian)"
 
 [[bin]]
-name = "gibberishfix"
+name = "fixgibberish"
 path = "src/main.rs"
 
 [dependencies]
 dirs = "7.0.0"
 global-hotkey = "0.11.0"
-gibberishfix-core = { path = "../core" }
+fixgibberish-core = { path = "../core" }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 tao = "0.38.0"

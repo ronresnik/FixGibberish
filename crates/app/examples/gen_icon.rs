@@ -1,6 +1,6 @@
 //! Writes the app icon used by the packaging scripts:
-//! `cargo run -p gibberishfix --example gen_icon -- out.png` (1024×1024 PNG) or
-//! `cargo run -p gibberishfix --example gen_icon -- out.ico` (Windows icon with
+//! `cargo run -p fixgibberish --example gen_icon -- out.png` (1024×1024 PNG) or
+//! `cargo run -p fixgibberish --example gen_icon -- out.ico` (Windows icon with
 //! PNG-compressed 16–256 px images).
 #[allow(dead_code)]
 #[path = "../src/icon.rs"]

@@ -1,6 +1,6 @@
 //! Windows backend: low-level keyboard/mouse hooks, SendInput, the Win32
 //! clipboard, keyboard-layout switching, a GDI popup, the HKCU Run key and a
-//! message-only window for commands from scripts / the `gibberishfix://` URL.
+//! message-only window for commands from scripts / the `fixgibberish://` URL.
 
 pub mod clipboard;
 mod inject;

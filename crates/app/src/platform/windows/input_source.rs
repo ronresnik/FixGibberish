@@ -2,7 +2,7 @@
 
 use std::ptr;
 
-use gibberishfix_core::Layout;
+use fixgibberish_core::Layout;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetKeyboardLayout, GetKeyboardLayoutList, HKL};
 use windows_sys::Win32::UI::WindowsAndMessaging::{PostMessageW, WM_INPUTLANGCHANGEREQUEST};
 

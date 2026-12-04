@@ -1,4 +1,4 @@
-Required Notice: Copyright (c) 2026 Ron Resnik (https://github.com/ronresnik/GibberishFix)
+Required Notice: Copyright (c) 2026 Ron Resnik (https://github.com/ronresnik/FixGibberish)
 
 # PolyForm Noncommercial License 1.0.0
 

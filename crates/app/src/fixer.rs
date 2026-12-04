@@ -4,7 +4,7 @@
 use std::thread;
 use std::time::{Duration, Instant};
 
-use gibberishfix_core::{Detector, Layout, Profiles, Run};
+use fixgibberish_core::{Detector, Layout, Profiles, Run};
 
 use crate::platform::{self, clipboard};
 

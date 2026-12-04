@@ -1,4 +1,4 @@
-//! Platform-independent core of GibberishFix: keyboard-layout (Hebrew, English, Russian)
+//! Platform-independent core of FixGibberish: keyboard-layout (Hebrew, English, Russian)
 //! conversion, wrong-layout detection and the bounded typing buffer.
 //!
 //! This crate has no dependencies, performs no I/O and contains no
