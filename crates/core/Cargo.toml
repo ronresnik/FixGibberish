@@ -1,0 +1,8 @@
+[package]
+name = "gibberishfix-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Keyboard-layout conversion and wrong-layout detection (Hebrew, English, Russian)"
+
+[dependencies]

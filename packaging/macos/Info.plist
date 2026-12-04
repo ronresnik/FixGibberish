@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>     <string>en</string>
+    <key>CFBundleDisplayName</key>           <string>GibberishFix</string>
+    <key>CFBundleName</key>                  <string>GibberishFix</string>
+    <key>CFBundleExecutable</key>            <string>gibberishfix</string>
+    <key>CFBundleIdentifier</key>            <string>io.github.ronresnik.GibberishFix</string>
+    <key>CFBundleIconFile</key>              <string>AppIcon</string>
+    <key>CFBundleInfoDictionaryVersion</key> <string>6.0</string>
+    <key>CFBundlePackageType</key>           <string>APPL</string>
+    <key>CFBundleShortVersionString</key>    <string>__VERSION__</string>
+    <key>CFBundleVersion</key>               <string>__VERSION__</string>
+    <key>LSApplicationCategoryType</key>     <string>public.app-category.productivity</string>
+    <key>LSMinimumSystemVersion</key>        <string>13.0</string>
+    <!-- Menu-bar only: no Dock icon, no app menu. -->
+    <key>LSUIElement</key>                   <true/>
+    <key>NSHighResolutionCapable</key>       <true/>
+    <key>NSHumanReadableCopyright</key>      <string>MIT License</string>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>       <string>io.github.ronresnik.GibberishFix</string>
+            <key>CFBundleURLSchemes</key>
+            <array><string>gibberishfix</string></array>
+        </dict>
+    </array>
+</dict>
+</plist>

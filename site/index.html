@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GibberishFix: fix text typed in the wrong keyboard layout</title>
+<meta name="description" content="Typed a whole sentence in the wrong keyboard language? GibberishFix fixes it with one shortcut. Hebrew, English and Russian, for macOS and Windows. Private and offline.">
+<meta property="og:title" content="GibberishFix">
+<meta property="og:description" content="Typed a whole sentence in the wrong keyboard language? Press one shortcut and it's fixed. Hebrew, English, Russian · macOS & Windows.">
+<meta property="og:image" content="https://ronresnik.github.io/GibberishFix/icon.png">
+<meta property="og:type" content="website">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  :root {
+    --bg: #fbfbfd; --fg: #1d1d1f; --muted: #6e6e73; --card: #fff; --line: #e5e5ea;
+    --accent: #2f5fe0; --accent-2: #4c8dff; --good: #1f9d55; --bad: #d14343;
+    --radius: 18px; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 28px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d0d10; --fg: #f5f5f7; --muted: #a1a1a6; --card: #17171b; --line: #2a2a30;
+            --accent: #6a96ff; --accent-2: #8fb0ff; --good: #4cc38a; --bad: #ff6b6b;
+            --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.35); }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.55;
+         font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Noto Sans Hebrew", Arial, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fg); font-size: 18px; }
+  .brand img { width: 32px; height: 32px; }
+  nav a { color: var(--muted); margin-left: 22px; font-size: 15px; }
+  .hero { text-align: center; padding: 56px 0 24px; }
+  h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.07; letter-spacing: -.025em; margin: 0 0 18px; }
+  h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 660px; margin: 0 auto 32px; }
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-weight: 600; font-size: 16px;
+         border: 1px solid var(--line); color: var(--fg); background: var(--card); box-shadow: var(--shadow); }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn.primary { background: linear-gradient(180deg, var(--accent-2), var(--accent)); color: #fff; border-color: transparent; }
+  .btn small { font-weight: 500; opacity: .8; }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .pains { list-style: none; padding: 0; margin: 0 auto 26px; max-width: 720px; color: var(--muted);
+           font-size: clamp(17px, 2.1vw, 20px); }
+  .pains li { margin: 6px 0; }
+  .pains li::before { content: "😩 "; }
+  .star { margin-top: 18px; }
+  .btn.ghost { box-shadow: none; font-size: 15px; padding: 10px 18px; }
+  .btn.ghost svg { fill: #e3b341; }
+  .langs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 7px 14px; font-size: 15px; }
+  .chip.on { border-color: var(--accent); }
+  .chip small { color: var(--muted); }
+  .cta { text-align: center; }
+  .cta .card { max-width: 620px; margin: 0 auto; }
+
+  .demo { margin: 48px auto 0; max-width: 760px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+          box-shadow: var(--shadow); overflow: hidden; text-align: left; }
+  .demo .bar { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .demo .bar i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); display: block; }
+  .demo .body { padding: 26px 26px 30px; min-height: 168px; position: relative; }
+  .line { font-size: 22px; min-height: 34px; white-space: pre-wrap; word-break: break-word; }
+  .line.rtl { direction: rtl; text-align: right; }
+  .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .bubble { position: absolute; left: 26px; top: 76px; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+            box-shadow: var(--shadow); padding: 9px 14px; font-size: 14px; opacity: 0; transform: translateY(6px); transition: .25s; max-width: calc(100% - 52px); }
+  .bubble.show { opacity: 1; transform: none; }
+  .bubble b { display: block; font-size: 17px; margin-top: 2px; }
+  .bubble .hint { color: var(--muted); }
+  .bubble.rtl-body b { direction: rtl; text-align: right; }
+  .demo .legend { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; padding: 0 26px 16px; }
+  kbd { font: 600 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 4px 7px; border-radius: 6px;
+        border: 1px solid var(--line); border-bottom-width: 2px; background: var(--bg); color: var(--fg); }
+
+  section.wrap { padding-top: 72px; padding-bottom: 8px; }
+  h2 { font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -.02em; margin: 0 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 32px; max-width: 680px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .ico { font-size: 26px; margin-bottom: 10px; display: block; }
+  ol.steps { padding-left: 20px; margin: 0; }
+  ol.steps li { margin: 0 0 10px; color: var(--fg); font-size: 15.5px; }
+  ol.steps li span { color: var(--muted); }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--bg); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+  .examples td, .examples th { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 15.5px; }
+  .examples { width: 100%; border-collapse: collapse; }
+  .examples th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  .examples .he { direction: rtl; text-align: right; }
+  .bad { color: var(--bad); } .good { color: var(--good); font-weight: 600; }
+  .price { font-size: 30px; font-weight: 700; margin: 4px 0 8px; }
+  .card ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  footer { margin-top: 80px; padding: 28px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+  @media (max-width: 640px) { nav { display: none; } .demo .body { padding: 20px; } .line { font-size: 19px; } }
+  @media (prefers-reduced-motion: reduce) { .caret { animation: none; } .bubble { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">GibberishFix</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#install">Install</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#license">License</a>
+    <a href="https://github.com/ronresnik/GibberishFix">★ Star on GitHub</a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <ul class="pains">
+    <li>Tired of typing a lot and then realizing you're in the wrong language?</li>
+    <li>Don't want to retype everything?</li>
+    <li>Tired of opening Chrome and Googling the gibberish just so it gets translated for you?</li>
+  </ul>
+  <h1>Get to know <span class="grad">GibberishFix</span></h1>
+  <p class="lede">A tiny app in your menu bar. Press one shortcut and the text you typed with the wrong
+    keyboard turns into what you meant. It can also spot the mistake and offer the fix on its own.</p>
+  <div class="buttons" id="downloads">
+    <a class="btn primary" id="dl-mac" href="https://github.com/ronresnik/GibberishFix/releases/latest/download/GibberishFix-macOS.dmg">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-4.2zM13.9 5c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.5z"/></svg>
+      Download for macOS <small>13+ · Apple Silicon &amp; Intel</small></a>
+    <a class="btn" id="dl-win" href="https://github.com/ronresnik/GibberishFix/releases/latest/download/GibberishFix-Windows-Setup.exe">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7L3 18.5zM11 12.5h10V21l-10-1.4z"/></svg>
+      Download for Windows <small>10/11 · x64</small></a>
+  </div>
+  <p class="meta">Free for personal use · About 1 MB · Works offline ·
+    <a href="https://github.com/ronresnik/GibberishFix/releases">All releases &amp; checksums</a></p>
+  <p class="star"><a class="btn ghost" href="https://github.com/ronresnik/GibberishFix">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+    Like it? Star it on GitHub</a></p>
+
+  <div class="demo" aria-label="Animated example of GibberishFix fixing text" role="img">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="body">
+      <div class="line" id="demo-line"><span id="demo-text"></span><span class="caret"></span></div>
+      <div class="bubble" id="demo-bubble"><span class="hint" id="demo-hint">Meant Hebrew? Click or press ⌃⇧Space</span><b id="demo-preview"></b></div>
+    </div>
+    <div class="legend"><span id="demo-caption">Hebrew typed on the English keyboard</span><span><kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>Space</kbd></span></div>
+  </div>
+</div>
+
+<section id="how" class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">You keep typing as usual, and GibberishFix steps in only when the text clearly makes no sense.</p>
+  <div class="grid">
+    <div class="card"><span class="ico" aria-hidden="true">⌨️</span><h3>One shortcut</h3>
+      <p>Press <kbd>⌃⇧Space</kbd> (Windows: <kbd>Ctrl+Shift+Space</kbd>) to convert what you just typed, or the selected text. Press it again to undo.</p></div>
+    <div class="card"><span class="ico" aria-hidden="true">💬</span><h3>Notices for you</h3>
+      <p>When a sentence makes sense only in another language, a small bubble appears next to the cursor. Click it to fix the text.</p></div>
+    <div class="card"><span class="ico" aria-hidden="true">🔁</span><h3>Switches your keyboard</h3>
+      <p>After fixing, it switches the keyboard to the language you meant, so the next word comes out right.</p></div>
+    <div class="card"><span class="ico" aria-hidden="true">🧩</span><h3>Works with your tools</h3>
+      <p>It works with Raycast, Alfred, Shortcuts, Keyboard Maestro, AutoHotkey and Stream Deck through a <code>gibberishfix://</code> URL or the command line.</p></div>
+  </div>
+
+  <table class="examples" style="margin-top:28px">
+    <thead><tr><th>You meant</th><th>You typed</th><th>GibberishFix gives you</th></tr></thead>
+    <tbody>
+      <tr><td>English</td><td class="he bad">שצ מם' 'רןאןמ ע ןמ יקנרק</td><td class="good">I am now writing in hebrew</td></tr>
+      <tr><td>Hebrew</td><td class="bad">tbh fu,c gfahu ctbdkh,</td><td class="he good">אני כותב עכשיו באנגלית</td></tr>
+      <tr><td>Russian</td><td class="bad">ghbdtn? rfr ltkf</td><td class="good">привет, как дела</td></tr>
+      <tr><td>English</td><td class="bad">руддщ цщкдв</td><td class="good">hello world</td></tr>
+      <tr><td>Hebrew</td><td class="bad">флгщ ьр шдщьлщ</td><td class="he good">שלום מה שלומכם</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin:36px 0 0">Languages</h3>
+  <div class="langs">
+    <span class="chip on">Hebrew ⇄ English <small>on by default</small></span>
+    <span class="chip">Russian ⇄ English</span>
+    <span class="chip">Russian ⇄ Hebrew</span>
+  </div>
+  <p class="sub" style="margin-top:12px">Turn pairs on or off from the <b>Languages</b> menu. If more than one could apply,
+    GibberishFix picks the language that makes sense. More languages are coming.</p>
+</section>
+
+<section id="install" class="wrap">
+  <h2>Install</h2>
+  <p class="sub">Download, open, and allow two permissions on macOS. It takes about a minute.</p>
+  <div class="grid">
+    <div class="card"><h3>macOS 13 or later</h3>
+      <ol class="steps">
+        <li><a href="https://github.com/ronresnik/GibberishFix/releases/latest/download/GibberishFix-macOS.dmg">Download the .dmg</a>, open it and drag <b>GibberishFix</b> to <b>Applications</b>.</li>
+        <li>Open the app. <span>The first time, macOS says it can't verify the app. Click <b>Done</b>, go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.</span></li>
+        <li>Allow GibberishFix under <b>Input Monitoring</b> <span>(to notice wrong-layout typing)</span> and <b>Accessibility</b> <span>(to type the fix)</span> in <b>Privacy &amp; Security</b>.</li>
+        <li>Look for the keyboard icon in the menu bar. <span>Tick <b>Launch at Login</b> if you like.</span></li>
+      </ol></div>
+    <div class="card"><h3>Windows 10 / 11</h3>
+      <ol class="steps">
+        <li><a href="https://github.com/ronresnik/GibberishFix/releases/latest/download/GibberishFix-Windows-Setup.exe">Download the installer</a> and run it. <span>No admin rights needed.</span></li>
+        <li>If SmartScreen warns you, click <b>More info → Run anyway</b>. <span>The installer isn't code-signed yet.</span></li>
+        <li>Choose whether to start it at sign-in. <span>The icon appears in the tray (check the ^ overflow area).</span></li>
+        <li>For automatic keyboard switching, add both the <b>Hebrew</b> and <b>English</b> keyboards in <b>Settings → Time &amp; language</b>.</li>
+      </ol></div>
+  </div>
+</section>
+
+<section id="privacy" class="wrap">
+  <h2>Private by design</h2>
+  <p class="sub">An app that sees your keystrokes has to be trustworthy. GibberishFix's code is public for anyone to check.</p>
+  <div class="grid">
+    <div class="card"><span class="ico" aria-hidden="true">✈️</span><h3>Completely offline</h3><p>It has no network code at all: no analytics, no updates phoning home, no accounts.</p></div>
+    <div class="card"><span class="ico" aria-hidden="true">🧠</span><h3>Keeps nothing</h3><p>It holds only the last few hundred characters in memory, wipes them when you click or switch apps, and never writes them to disk.</p></div>
+    <div class="card"><span class="ico" aria-hidden="true">🔒</span><h3>Can't see passwords</h3><p>Password fields are hidden from it by the operating system, and it never blocks or changes your typing.</p></div>
+    <div class="card"><span class="ico" aria-hidden="true">🦀</span><h3>Small and memory-safe</h3><p>It's written in Rust, takes about 1 MB on disk and about 14 MB of memory, and uses almost no CPU.</p></div>
+  </div>
+</section>
+
+<section id="license" class="wrap">
+  <h2>License</h2>
+  <p class="sub">GibberishFix is source-available: free for people, paid for companies.</p>
+  <div class="grid">
+    <div class="card"><h3>Personal</h3><div class="price">Free</div>
+      <p>For individuals using it personally, and for charities, schools, public research and government.</p>
+      <ul><li>Every feature</li><li>Use, modify and share it under the <a href="https://github.com/ronresnik/GibberishFix/blob/main/LICENSE.md">PolyForm Noncommercial 1.0.0</a> license</li></ul></div>
+    <div class="card"><h3>Commercial</h3><div class="price">Contact</div>
+      <p>For companies using it at work, or building it into a product or service.</p>
+      <ul><li>Per-seat or per-product licensing</li><li>Optional support and warranty</li>
+        <li><a href="https://github.com/ronresnik/GibberishFix/blob/main/COMMERCIAL-LICENSE.md">Licensing details &amp; how to ask</a></li></ul></div>
+  </div>
+</section>
+<section class="wrap cta">
+  <div class="card">
+    <h2>Saved you some retyping?</h2>
+    <p class="sub" style="margin:0 auto 20px">GibberishFix is a one-person project. A star on GitHub helps other people find it.</p>
+    <a class="btn primary" href="https://github.com/ronresnik/GibberishFix">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+      Star GibberishFix on GitHub</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ron Resnik · GibberishFix</span>
+    <span><a href="https://github.com/ronresnik/GibberishFix">Source</a> ·
+      <a href="https://github.com/ronresnik/GibberishFix/blob/main/LICENSE.md">License</a> ·
+      <a href="https://github.com/ronresnik/GibberishFix/blob/main/THIRD_PARTY_LICENSES.md">Third-party notices</a> ·
+      <a href="https://github.com/ronresnik/GibberishFix/issues">Support</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Put the visitor's platform first.
+  var win = /Windows/i.test(navigator.userAgent);
+  if (win) {
+    var mac = document.getElementById('dl-mac'), w = document.getElementById('dl-win');
+    mac.classList.remove('primary'); w.classList.add('primary');
+    mac.parentNode.insertBefore(w, mac);
+    document.getElementById('demo-hint').textContent = 'Meant Hebrew? Click or press Ctrl+Shift+Space';
+  }
+
+  var scenes = [
+    { typed: 'tbh fu,c gfahu ctbdkh, napy cgcrh,', fixed: 'אני כותב עכשיו באנגלית משפט בעברית', to: 'Hebrew', rtlFixed: true,
+      caption: 'Hebrew typed on the English keyboard' },
+    { typed: "שצ מם' 'רןאןמ ע ןמ יקנרק ' ש דקמאקמבק", fixed: 'I am now writing in hebrew a sentence', to: 'English', rtlTyped: true,
+      caption: 'English typed on the Hebrew keyboard' },
+    { typed: 'ghbdtn? rfr ltkf', fixed: 'привет, как дела', to: 'Russian',
+      caption: 'Russian typed on the English keyboard' }
+  ];
+  var text = document.getElementById('demo-text'), line = document.getElementById('demo-line'),
+      bubble = document.getElementById('demo-bubble'), preview = document.getElementById('demo-preview'),
+      hint = document.getElementById('demo-hint'), caption = document.getElementById('demo-caption');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var key = win ? 'Ctrl+Shift+Space' : '⌃⇧Space';
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  async function play(s) {
+    caption.textContent = s.caption;
+    line.classList.toggle('rtl', !!s.rtlTyped);
+    text.textContent = '';
+    bubble.classList.remove('show');
+    if (reduce) { text.textContent = s.typed; }
+    else { for (var i = 1; i <= s.typed.length; i++) { text.textContent = s.typed.slice(0, i); await sleep(55); } }
+    hint.textContent = 'Meant ' + s.to + '? Click or press ' + key;
+    preview.textContent = s.fixed;
+    bubble.classList.toggle('rtl-body', !!s.rtlFixed);
+    await sleep(350); bubble.classList.add('show');
+    await sleep(1900); bubble.classList.remove('show');
+    await sleep(250);
+    line.classList.toggle('rtl', !!s.rtlFixed);
+    text.textContent = s.fixed;
+    await sleep(2600);
+  }
+  (async function loop() { for (var k = 0; ; k = (k + 1) % scenes.length) { await play(scenes[k]); } })();
+})();
+</script>
+</body>
+</html>

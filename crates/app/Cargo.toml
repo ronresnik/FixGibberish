@@ -1,0 +1,51 @@
+[package]
+name = "gibberishfix"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Menu-bar app that fixes text typed in the wrong keyboard layout (Hebrew, English, Russian)"
+
+[[bin]]
+name = "gibberishfix"
+path = "src/main.rs"
+
+[dependencies]
+dirs = "7.0.0"
+global-hotkey = "0.11.0"
+gibberishfix-core = { path = "../core" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tao = "0.38.0"
+tray-icon = "0.28.0"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation = "0.10.1"
+core-graphics = "0.25.0"
+foreign-types = "0.5"
+libc = "0.2"
+objc2 = "0.6.5"
+objc2-app-kit = "0.3.2"
+objc2-foundation = "0.3.2"
+objc2-service-management = "0.3.2"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Console",
+    "Win32_System_DataExchange",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_Security",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+png = "0.18"
