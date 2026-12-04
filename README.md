@@ -94,7 +94,7 @@ Every action can be triggered from outside the app with a URL or the CLI.
 | Fix selected text | `fixgibberish://fix-selection` | `fixgibberish send fix-selection` |
 | Convert clipboard text | `fixgibberish://convert-clipboard` | `fixgibberish send convert-clipboard` |
 | Detection on / off / toggle | `fixgibberish://auto-detect/on` (`off`, `toggle`) | `fixgibberish send auto-detect/toggle` |
-| Convert text, print the result | – | `fixgibberish convert [--to he\|en] [--] TEXT` or via stdin |
+| Convert text, print the result | – | `fixgibberish convert [--to he\|en\|ru] [--] TEXT` or via stdin |
 
 On macOS the CLI is `/Applications/FixGibberish.app/Contents/MacOS/fixgibberish`.
 

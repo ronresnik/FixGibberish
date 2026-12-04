@@ -339,7 +339,7 @@ dependencies = [
 
 [[package]]
 name = "fixgibberish"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "core-foundation",
  "core-graphics",
@@ -362,7 +362,7 @@ dependencies = [
 
 [[package]]
 name = "fixgibberish-core"
-version = "0.1.0"
+version = "0.1.1"
 
 [[package]]
 name = "flate2"

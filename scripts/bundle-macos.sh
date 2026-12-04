@@ -47,6 +47,7 @@ codesign --verify --strict "$APP"
 
 mkdir -p "$DIST/dmg" && cp -R "$APP" "$DIST/dmg/" && ln -s /Applications "$DIST/dmg/Applications"
 cp LICENSE.md "$DIST/dmg/License.md"
+cp packaging/README-macOS.txt "$DIST/dmg/Read Me First.txt"
 DMG="$DIST/FixGibberish-macOS.dmg"
 rm -f "$DMG"
 hdiutil create -quiet -volname "FixGibberish" -srcfolder "$DIST/dmg" -ov -format UDZO "$DMG"

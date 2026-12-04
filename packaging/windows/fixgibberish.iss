@@ -37,9 +37,11 @@ Source: "{#SourceDir}\fixgibberish.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\fixgibberish.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\LICENSE.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\THIRD_PARTY_LICENSES.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\README.txt"; DestDir: "{app}"; Flags: ignoreversion isreadme
 
 [Icons]
 Name: "{userprograms}\FixGibberish"; Filename: "{app}\fixgibberish.exe"; IconFilename: "{app}\fixgibberish.ico"
+Name: "{userprograms}\FixGibberish Read Me"; Filename: "{app}\README.txt"
 
 [Tasks]
 Name: "autostart"; Description: "Start FixGibberish when I sign in"; Flags: checkedonce
@@ -52,6 +54,7 @@ Root: HKCU; Subkey: "Software\Classes\fixgibberish\shell\open\command"; ValueTyp
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "FixGibberish"; ValueData: """{app}\fixgibberish.exe"""; Tasks: autostart; Flags: uninsdeletevalue
 
 [Run]
+Filename: "{app}\README.txt"; Description: "Show the Read Me"; Flags: postinstall shellexec skipifsilent unchecked
 Filename: "{app}\fixgibberish.exe"; Description: "Start FixGibberish"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]

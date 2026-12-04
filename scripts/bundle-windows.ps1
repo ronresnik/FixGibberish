@@ -9,6 +9,7 @@ New-Item -ItemType Directory -Force $dist | Out-Null
 
 cargo build --release -p fixgibberish
 Copy-Item target\release\fixgibberish.exe, LICENSE.md, THIRD_PARTY_LICENSES.md $dist -Force
+Copy-Item packaging\README-Windows.txt "$dist\README.txt" -Force
 cargo run -q --release -p fixgibberish --example gen_icon -- "$dist\fixgibberish.ico"
 
 $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
